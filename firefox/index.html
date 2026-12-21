@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leafmark Firefox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><span class="brandmark">▰</span><div>Leafmark Firefox<small>PERSONAL LIBRARY</small></div></div>
+  <div class="workspace"><span class="workspace-icon">L</span><div>Personal workspace<small>Stored on this device</small></div></div>
+  <div class="side-label">LIBRARY</div>
+  <nav id="nav"></nav>
+  <div class="side-label collections-label">COLLECTIONS <button id="addCollection" title="New collection">＋</button></div>
+  <div id="collections"></div>
+  <button id="mobileCollection" class="navitem">＋ New collection</button>
+  <div class="side-bottom"><span class="local-dot"></span> Local storage <span class="version">v1.0</span></div>
+</aside>
+<main>
+  <header class="topbar"><div class="crumb">Workspace <span>/</span> <b id="crumb">All bookmarks</b></div><div class="top-actions"><button id="dataBtn" class="plain">⇅ <span>Data</span></button><button id="addBtn" class="primary">＋ Add bookmark</button></div></header>
+  <section class="content">
+    <div class="eyebrow"><span class="eyeline"></span> YOUR LIBRARY</div>
+    <div class="heading"><div><h1 id="title">All bookmarks</h1><p id="subtitle">Your saved links, notes, and ideas in one place.</p></div></div>
+    <div class="stats" id="stats"></div>
+    <div class="toolbar"><label class="search"><span>⌕</span><input id="search" placeholder="Search bookmarks, notes, tags…" aria-label="Search bookmarks"><kbd>/</kbd></label><select id="sort" aria-label="Sort bookmarks"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select></div>
+    <div class="list-head"><h2 id="listTitle">Saved bookmarks</h2><span id="count"></span></div>
+    <div id="cards"></div>
+  </section>
+</main>
+</div>
+<dialog id="editor"><form id="editForm">
+  <div class="dialog-head"><h2 id="editorTitle">Add bookmark</h2><button type="button" class="close" data-close="editor">×</button></div>
+  <label>URL<input id="url" type="url" required placeholder="https://example.com"></label>
+  <label>Title<input id="name" required placeholder="A useful article"></label>
+  <label>Collection<select id="collection"></select></label>
+  <label>Tags <small>Separate with commas</small><input id="tags" placeholder="design, reading"></label>
+  <label>Notes<textarea id="notes" rows="4" placeholder="What would you like to remember?"></textarea></label>
+  <label class="check"><input id="favorite" type="checkbox"> Favorite</label>
+  <div class="dialog-actions"><button type="button" data-close="editor">Cancel</button><button class="primary" type="submit">Save bookmark</button></div>
+</form></dialog>
+<dialog id="collectionDialog"><form id="collectionForm"><div class="dialog-head"><h2>New collection</h2><button type="button" class="close" data-close="collectionDialog">×</button></div><label>Collection name<input id="collectionName" required maxlength="60"></label><div class="dialog-actions"><button class="primary">Create collection</button></div></form></dialog>
+<dialog id="dataDialog"><div class="dialog-head"><h2>Library data</h2><button class="close" data-close="dataDialog">×</button></div><p>Export a JSON backup or merge a previously exported library.</p><div class="data-actions"><button id="exportBtn">Export JSON</button><button id="importBtn">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></dialog>
+<dialog id="deleteDialog"><div class="dialog-head"><h2>Delete bookmark?</h2><button class="close" data-close="deleteDialog">×</button></div><p>This removes the bookmark from this device.</p><div class="dialog-actions"><button data-close="deleteDialog">Cancel</button><button class="danger" id="confirmDelete">Delete</button></div></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
