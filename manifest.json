@@ -1,9 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "Leafmark",
+  "name": "Leafmark Chrome",
   "version": "1.0.0",
-  "description": "Capture bookmarks and organize your knowledge locally.",
-  "permissions": ["activeTab", "storage"],
-  "action": {"default_popup": "popup.html", "default_title": "Leafmark"},
+  "description": "A local-first bookmark library for Chrome.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Leafmark Chrome"
+  },
   "options_page": "index.html"
 }
