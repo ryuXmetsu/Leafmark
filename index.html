@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leafmark Chrome</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ai.css">
 </head>
 <body>
 <div class="shell">
@@ -36,6 +37,7 @@
   <label>Title<input id="name" required placeholder="A useful article"></label>
   <label>Collection<select id="collection"></select></label>
   <label>Tags <small>Separate with commas</small><input id="tags" placeholder="design, reading"></label>
+  <label>Description<textarea id="description" rows="2" placeholder="A short summary of this bookmark"></textarea></label>
   <label>Notes<textarea id="notes" rows="4" placeholder="What would you like to remember?"></textarea></label>
   <label class="check"><input id="favorite" type="checkbox"> Favorite</label>
   <div class="dialog-actions"><button type="button" data-close="editor">Cancel</button><button class="primary" type="submit">Save bookmark</button></div>
@@ -45,5 +47,7 @@
 <dialog id="deleteDialog"><div class="dialog-head"><h2>Delete bookmark?</h2><button class="close" data-close="deleteDialog">×</button></div><p>This removes the bookmark from this device.</p><div class="dialog-actions"><button data-close="deleteDialog">Cancel</button><button class="danger" id="confirmDelete">Delete</button></div></dialog>
 <div id="toast" role="status"></div>
 <script src="app.js"></script>
+<script src="ai-provider.js"></script>
+<script src="ai.js"></script>
 </body>
 </html>
