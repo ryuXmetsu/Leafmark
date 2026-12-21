@@ -1,0 +1,14 @@
+.ai-dialog{width:min(650px,calc(100vw - 28px));max-height:90vh;overflow:auto}
+.ai-dialog p{color:var(--muted);line-height:1.5}
+.ai-list,.ai-preview{max-height:270px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;margin:12px 0}
+.ai-list label{display:flex;align-items:center;gap:9px;padding:7px;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.ai-list input,.ai-preview input[type=checkbox]{width:auto;margin:0;flex-shrink:0}
+.ai-preview article{padding:10px 0;border-bottom:1px solid var(--line)}
+.ai-preview article:last-child{border:0}
+.ai-preview textarea,.ai-preview input:not([type=checkbox]),.ai-dialog textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit;color:inherit;background:white}
+.ai-preview label,.ai-dialog .ai-check{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}
+.ai-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ai-dialog a{color:var(--green)}
+.ai-status{min-height:20px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.ai-dialog [hidden]{display:none!important}
+@media(max-width:620px){#aiBtn{font-size:12px}}
