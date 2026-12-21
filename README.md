@@ -38,6 +38,20 @@ Open http://127.0.0.1:8080 and add links manually. Use the same address and port
 - Export and merge JSON backups through **Data**
 - Responsive layout and slash-key search shortcut
 
+## AI descriptions and tags
+
+Select **AI fill** in the library to choose saved bookmarks. Suggestions appear in an editable preview. Applying them fills empty fields by default. Enable replacement to update existing descriptions or tags. Personal notes are kept separately.
+
+### Chrome
+
+Leafmark Chrome uses the built-in Gemini Nano Prompt API. Chrome may download the model on first use, and availability depends on the browser and device. If the API is unavailable, Leafmark displays an error. Suggestions use the saved title and URL without fetching the page. See [Chrome's Prompt API documentation](https://developer.chrome.com/docs/ai/prompt-api) for requirements.
+
+### Firefox
+
+Duck.ai has a chat interface and no documented public developer API. Leafmark Firefox prepares a prompt for up to 20 bookmarks. Review and copy it into [Duck.ai](https://duck.ai/), then paste the JSON response into Leafmark to preview and apply suggestions. This step shares the prompt with Duck.ai when you submit it. Titles and site origins are included by default. Full URLs are optional. Check the prompt for private information before sharing.
+
+AI suggestions are based on saved metadata and may be inaccurate. Review them before applying. Neither version automatically visits bookmarked pages.
+
 The first launch includes three example bookmarks and three collections. You can edit or delete the examples.
 
 ## Storage and backups
