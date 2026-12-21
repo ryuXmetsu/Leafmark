@@ -1,6 +1,6 @@
 # Leafmark
 
-A local-first bookmark library for Chrome, Firefox, and the web. No account or build step is required.
+A local-first bookmark library for Chrome and Firefox. No account or build step is required.
 
 ## Leafmark Chrome
 
