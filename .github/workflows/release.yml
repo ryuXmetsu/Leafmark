@@ -1,0 +1,24 @@
+name: Package release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package extensions
+        run: |
+          files=(manifest.json index.html app.js style.css popup.html popup.js popup.css ai.js ai.css ai-provider.js)
+          zip "$RUNNER_TEMP/leafmark-chrome.zip" "${files[@]}"
+          (cd firefox && zip "$RUNNER_TEMP/leafmark-firefox.zip" "${files[@]}")
+          unzip -t "$RUNNER_TEMP/leafmark-chrome.zip"
+          unzip -t "$RUNNER_TEMP/leafmark-firefox.zip"
+      - name: Attach release ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/leafmark-chrome.zip" "$RUNNER_TEMP/leafmark-firefox.zip"
