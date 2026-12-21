@@ -1,0 +1,29 @@
+{
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "name": "Leafmark Firefox",
+  "options_ui": {
+    "page": "index.html",
+    "open_in_tab": true
+  },
+  "description": "A local-first bookmark library for Firefox.",
+  "action": {
+    "default_title": "Leafmark Firefox",
+    "default_popup": "popup.html"
+  },
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      },
+      "strict_min_version": "140.0",
+      "id": "leafmark-firefox@leafmark.invalid"
+    }
+  },
+  "manifest_version": 3
+}
