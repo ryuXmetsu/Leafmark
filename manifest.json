@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Leafmark",
+  "version": "1.0.0",
+  "description": "Capture bookmarks and organize your knowledge locally.",
+  "permissions": ["activeTab", "storage"],
+  "action": {"default_popup": "popup.html", "default_title": "Leafmark"},
+  "options_page": "index.html"
+}
