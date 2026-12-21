@@ -54,7 +54,7 @@ function render() {
   const tagCount=new Set(b.flatMap(x=>x.tags.map(t=>t.toLowerCase()))).size;
   $('stats').innerHTML=[['▤',b.length,'Bookmarks'],['▱',cols.length,'Collections'],['◇',tagCount,'Unique tags']].map(([i,n,l])=>`<div class="stat"><div class="stat-icon">${i}</div><div><strong>${n}</strong><span>${l}</span></div></div>`).join('');
   const q=$('search').value.trim().toLowerCase();
-  let list=b.filter(x=>(view==='all'||view==='fav'&&x.favorite||view==='untagged'&&!x.tags.length||view==='col:'+x.collection)&&[x.title,x.url,x.notes,...x.tags].join(' ').toLowerCase().includes(q));
+  let list=b.filter(x=>(view==='all'||view==='fav'&&x.favorite||view==='untagged'&&!x.tags.length||view==='col:'+x.collection)&&[x.title,x.url,x.description,x.notes,...x.tags].join(' ').toLowerCase().includes(q));
   const sort=$('sort').value;
   list.sort((a,b)=>sort==='az'?a.title.localeCompare(b.title):sort==='old'?a.created-b.created:b.created-a.created);
   $('count').textContent=`${list.length} ${list.length===1?'item':'items'}`;
@@ -66,6 +66,7 @@ function render() {
       <button class="iconbtn" data-action="edit" data-id="${esc(x.id)}" title="Edit bookmark">✎</button>
       <button class="iconbtn" data-action="delete" data-id="${esc(x.id)}" title="Delete bookmark">×</button></div></div>
       <h3><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a></h3>
+      ${x.description?`<p class="note">${esc(x.description)}</p>`:''}
       ${x.notes?`<p class="note">${esc(x.notes)}</p>`:''}
       <div class="tags">${x.tags.map(t=>`<span class="tag"># ${esc(t)}</span>`).join('')}</div>
       <div class="card-foot"><span>▱ ${esc(col)}</span><span>${new Date(x.created).toLocaleDateString()}</span></div></article>`;
@@ -77,6 +78,7 @@ function showEditor(item=null, capture=null) {
   $('url').value=item?.url || capture?.url || '';
   $('name').value=item?.title || capture?.title || '';
   $('notes').value=item?.notes || ''; $('tags').value=(item?.tags || []).join(', ');
+  $('description').value=item?.description || '';
   $('favorite').checked=!!item?.favorite;
   $('collection').innerHTML='<option value="">Unsorted</option>'+state.collections.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
   $('collection').value=item?.collection || (view.startsWith('col:')?view.slice(4):'');
@@ -87,7 +89,7 @@ $('editForm').addEventListener('submit',async e=>{
   if(!url){toast('Enter an HTTP or HTTPS URL.');return;}
   const title=$('name').value.trim(); if(!title){toast('Enter a title.');return;}
   const old=state.bookmarks.find(x=>x.id===editing);
-  const item={id:old?.id || uid(),url,title,collection:$('collection').value,tags:[...new Set($('tags').value.split(',').map(t=>t.trim()).filter(Boolean))],notes:$('notes').value.trim(),favorite:$('favorite').checked,created:old?.created || Date.now()};
+  const item={id:old?.id || uid(),url,title,collection:$('collection').value,tags:[...new Set($('tags').value.split(',').map(t=>t.trim()).filter(Boolean))],description:$('description').value.trim(),notes:$('notes').value.trim(),favorite:$('favorite').checked,created:old?.created || Date.now()};
   if(old) Object.assign(old,item); else state.bookmarks.push(item);
   $('editor').close(); await commit('Bookmark saved.');
 });
@@ -134,7 +136,7 @@ $('file').onchange=async()=>{
       if(!x||!safeUrl(x.url)||typeof x.title!=='string'||!x.title.trim()||!Array.isArray(x.tags))continue;
       const url=safeUrl(x.url);
       if(state.bookmarks.some(b=>b.url===url))continue;
-      state.bookmarks.push({id:uid(),url,title:x.title,collection:map.get(x.collection)||'',tags:x.tags.filter(t=>typeof t==='string').map(t=>t.trim()).filter(Boolean),notes:typeof x.notes==='string'?x.notes:'',favorite:!!x.favorite,created:Number.isFinite(x.created)&&x.created>0&&x.created<8640000000000000?x.created:Date.now()});n++;
+      state.bookmarks.push({id:uid(),url,title:x.title,collection:map.get(x.collection)||'',tags:x.tags.filter(t=>typeof t==='string').map(t=>t.trim()).filter(Boolean),description:typeof x.description==='string'?x.description:'',notes:typeof x.notes==='string'?x.notes:'',favorite:!!x.favorite,created:Number.isFinite(x.created)&&x.created>0&&x.created<8640000000000000?x.created:Date.now()});n++;
     }
     $('dataDialog').close();await commit(`Imported ${n} bookmarks.`);
   }catch{state=await read();render();toast('Invalid backup file.');}
